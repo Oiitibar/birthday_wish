@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#111110">
+  <title>A Little Something for You</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="grain" aria-hidden="true"></div>
+  <header class="topbar">
+    <a class="wordmark" href="#" id="homeLink">FOR YOU<span>.</span></a>
+    <button class="sound-toggle" id="soundToggle" aria-label="Toggle ambient sound" aria-pressed="false">
+      <!-- <span class="sound-icon">♫</span><span id="soundLabel">SOUND OFF</span> -->
+    </button>
+  </header>
+
+  <main>
+    <!-- STEP 1: Welcome page -->
+    <section class="scene hero" id="home" data-title="Welcome" data-theme="dark">
+      <div class="hero-inner">
+        <p class="eyebrow reveal">A LITTLE NOTE FOR SOMEONE SPECIAL</p>
+        <div class="hero-rule reveal"></div>
+        <h1 class="reveal">Today is<br><em>all about you.</em></h1>
+        <p class="hero-copy reveal">A small corner of the internet, made to celebrate the wonderful person you are.</p>
+        <button class="primary-btn reveal" id="beginBtn">OPEN YOUR SURPRISE <span>↗</span></button>
+      </div>
+      <div class="hero-orbit orbit-one"></div><div class="hero-orbit orbit-two"></div>
+      <div class="hero-star star-one">✳</div><div class="hero-star star-two">✧</div>
+    </section>
+
+    <!-- STEP 2: Wish letter -->
+    <section class="scene message-section section-pad" id="letter" data-title="The letter" data-theme="light">
+      <div class="section-label"><span>01</span><span>THE LETTER</span></div>
+      <div class="letter-layout">
+        <div>
+          <p class="eyebrow">SOME WORDS, JUST FOR YOU</p>
+          <h2>Because you<br>deserve <em>to feel special.</em></h2>
+          <p class="muted">There are things that are easier to write than say. So, here's a little message from me to you.</p>
+        </div>
+        <button class="envelope" id="envelope" aria-label="Open the birthday letter">
+          <span class="envelope-stamp">WITH<br>LOVE</span>
+          <span class="envelope-flap"></span>
+          <span class="envelope-letter"><span>For you,</span><b>♡</b></span>
+          <span class="envelope-hint">TAP TO OPEN</span>
+        </button>
+      </div>
+      <article class="letter-content" id="letterContent" aria-hidden="true">
+        <p class="letter-date">A NOTE ON YOUR SPECIAL DAY</p>
+        <h3>Dear <span data-name>you</span>,</h3>
+        <p>Happy birthday. I hope today brings you the kind of happiness that stays with you long after the candles have gone out.</p>
+        <p>You make ordinary moments feel a little brighter just by being yourself. I hope this new chapter gives you countless reasons to smile, new things to discover, and people who remind you how wonderful you are.</p>
+        <p>Keep being your lovely self. The world is a little more beautiful with you in it.</p>
+        <p class="signature">With warm wishes, <span>Someone who thinks you're special.</span></p>
+      </article>
+      <div class="scene-actions reveal-later" id="letterNext">
+        <button class="primary-btn" data-next>NEXT — YOUR CAKE <span>→</span></button>
+      </div>
+    </section>
+
+    <!-- STEP 3: Birthday cake & blow out candles -->
+    <section class="scene cake-section section-pad" id="cake" data-title="The cake" data-theme="dark">
+      <div class="section-label"><span>02</span><span>MAKE A WISH</span></div>
+      <div class="cake-heading">
+        <p class="eyebrow">A MOMENT TO YOURSELF</p>
+        <h2>One wish.<br><em>Endless possibilities.</em></h2>
+        <p class="muted">Tap each candle to blow it out — or blow into your mic. Don't forget to make a wish.</p>
+      </div>
+      <div class="cake-stage">
+        <div class="wish-message" id="wishMessage">Close your eyes and make a wish.</div>
+        <div class="cake">
+          <div class="candles">
+            <button class="candle" aria-label="Blow out candle 1"><span class="flame"></span><span class="wick"></span></button>
+            <button class="candle" aria-label="Blow out candle 2"><span class="flame"></span><span class="wick"></span></button>
+            <button class="candle" aria-label="Blow out candle 3"><span class="flame"></span><span class="wick"></span></button>
+          </div>
+          <div class="cake-top"></div><div class="cake-body"><span class="icing"></span><span class="drip d1"></span><span class="drip d2"></span><span class="drip d3"></span></div>
+          <div class="cake-plate"></div>
+        </div>
+        <div class="cake-controls">
+          <button class="text-btn" id="micBtn">🎤 BLOW INTO YOUR MIC</button>
+          <button class="text-btn" id="relightBtn">↻ LIGHT THE CANDLES AGAIN</button>
+        </div>
+        <div class="scene-actions reveal-later" id="cakeNext">
+          <button class="primary-btn" data-next>NEXT — YOUR WISHES <span>→</span></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 4: Wish cards (tap to open) -->
+    <section class="scene wishes-section section-pad" id="wishes" data-title="Your wishes" data-theme="light">
+      <div class="section-label"><span>03</span><span>WISHES FOR YOU</span></div>
+      <div class="wishes-heading">
+        <p class="eyebrow">A LITTLE BOX OF WISHES</p>
+        <h2>Six wishes,<br><em>all for you.</em></h2>
+        <p class="muted">Tap each card to open the wish hidden inside.</p>
+        <p class="wish-count" id="wishCount">0 / 6 OPENED</p>
+      </div>
+
+      <div class="wish-grid">
+        <button class="wish-card" aria-label="Open wish 1">
+          <span class="wish-card-inner">
+            <span class="wish-face wish-front"><span class="wish-num">WISH 01</span><span class="wish-symbol">✧</span><span class="wish-tap">TAP TO OPEN</span></span>
+            <span class="wish-face wish-back"><span class="wish-num">WISH 01</span><p>May your days be filled with laughter that comes easily and often.</p><b>♡</b></span>
+          </span>
+        </button>
+        <button class="wish-card" aria-label="Open wish 2">
+          <span class="wish-card-inner">
+            <span class="wish-face wish-front"><span class="wish-num">WISH 02</span><span class="wish-symbol">✳</span><span class="wish-tap">TAP TO OPEN</span></span>
+            <span class="wish-face wish-back"><span class="wish-num">WISH 02</span><p>May every dream you're quietly holding find its way to you.</p><b>♡</b></span>
+          </span>
+        </button>
+        <button class="wish-card" aria-label="Open wish 3">
+          <span class="wish-card-inner">
+            <span class="wish-face wish-front"><span class="wish-num">WISH 03</span><span class="wish-symbol">✦</span><span class="wish-tap">TAP TO OPEN</span></span>
+            <span class="wish-face wish-back"><span class="wish-num">WISH 03</span><p>May you always be surrounded by people who love you exactly as you are.</p><b>♡</b></span>
+          </span>
+        </button>
+        <button class="wish-card" aria-label="Open wish 4">
+          <span class="wish-card-inner">
+            <span class="wish-face wish-front"><span class="wish-num">WISH 04</span><span class="wish-symbol">✧</span><span class="wish-tap">TAP TO OPEN</span></span>
+            <span class="wish-face wish-back"><span class="wish-num">WISH 04</span><p>May this year bring you new adventures and beautiful surprises.</p><b>♡</b></span>
+          </span>
+        </button>
+        <button class="wish-card" aria-label="Open wish 5">
+          <span class="wish-card-inner">
+            <span class="wish-face wish-front"><span class="wish-num">WISH 05</span><span class="wish-symbol">✳</span><span class="wish-tap">TAP TO OPEN</span></span>
+            <span class="wish-face wish-back"><span class="wish-num">WISH 05</span><p>May you find peace in the small moments and joy in the big ones.</p><b>♡</b></span>
+          </span>
+        </button>
+        <button class="wish-card" aria-label="Open wish 6">
+          <span class="wish-card-inner">
+            <span class="wish-face wish-front"><span class="wish-num">WISH 06</span><span class="wish-symbol">✦</span><span class="wish-tap">TAP TO OPEN</span></span>
+            <span class="wish-face wish-back"><span class="wish-num">WISH 06</span><p>May you never forget how truly special you are.</p><b>♡</b></span>
+          </span>
+        </button>
+      </div>
+
+      <div class="wishes-finale" id="wishesFinale">
+        <div class="final-spark">✳</div>
+        <h2>May life be<br><em>kind to you.</em></h2>
+        <p class="muted">More laughter. More little adventures. More moments that make you grateful to be here.</p>
+        <button class="primary-btn" id="wishBtn">SEND A LITTLE SPARKLE <span>✧</span></button>
+        <p class="final-signoff">HAPPY BIRTHDAY, <span data-name>YOU</span>.</p>
+        <button class="text-btn dark-text-btn" id="restartBtn">↺ START FROM THE BEGINNING</button>
+      </div>
+    </section>
+  </main>
+
+  <nav class="step-nav" aria-label="Surprise steps">
+    <button class="step-back hidden" id="backBtn">← BACK</button>
+    <div class="step-dots" id="stepDots"></div>
+    <span class="step-count" id="stepCount">01 / 04</span>
+  </nav>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <audio id="bgMusic" src="Garden%20Waltz%20%20%20Alstad%2C%20Ben%20Goheen.mp3" loop preload="auto"></audio>
+  <script src="script.js"></script>
+</body>
+</html>
